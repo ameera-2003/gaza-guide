@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة / تعديل خدمة | لوحة المسؤول</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar admin-nav">
+  <a href="admin-dashboard.html" class="brand">لوحة التحكم | دليل غزة</a>
+  <div class="links">
+    <a href="admin-dashboard.html">الإحصائيات</a>
+    <a href="admin-services.html">إدارة الخدمات</a>
+    <a href="admin-form.html" class="active">+ إضافة خدمة</a>
+    <a href="index.html">عرض الموقع</a>
+  </div>
+</nav>
+
+<div class="container" style="max-width:700px;">
+  <div class="box">
+    <h1 id="pageTitle" style="margin-top:0;">إضافة خدمة جديدة</h1>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div>
+        <label><strong>اسم الخدمة *</strong></label>
+        <input type="text" id="name" placeholder="مثلاً: مستشفى الشفاء">
+      </div>
+      <div class="controls" style="margin-bottom:0;">
+        <div>
+          <label><strong>التصنيف *</strong></label>
+          <select id="category">
+            <option value="صحة">صحة</option>
+            <option value="مياه">مياه</option>
+            <option value="كهرباء">كهرباء</option>
+            <option value="إغاثة">إغاثة</option>
+            <option value="تعليم">تعليم</option>
+          </select>
+        </div>
+        <div>
+          <label><strong>المنطقة / المحافظة *</strong></label>
+          <select id="area">
+            <option value="شمال غزة">شمال غزة</option>
+            <option value="مدينة غزة">مدينة غزة</option>
+            <option value="الوسطى">الوسطى</option>
+            <option value="خان يونس">خان يونس</option>
+            <option value="رفح">رفح</option>
+          </select>
+        </div>
+        <div>
+          <label><strong>حالة التوفر *</strong></label>
+          <select id="status">
+            <option value="متاحة">متاحة</option>
+            <option value="محدودة">محدودة</option>
+            <option value="متوقفة">متوقفة</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label><strong>العنوان التفصيلي</strong></label>
+        <input type="text" id="address" placeholder="مثلاً: شارع الوحدة - مقابل ...">
+      </div>
+      <div class="controls" style="margin-bottom:0;">
+        <div>
+          <label><strong>أوقات العمل</strong></label>
+          <input type="text" id="hours" placeholder="مثلاً: 24 ساعة أو 8ص - 2م">
+        </div>
+        <div>
+          <label><strong>رقم التواصل</strong></label>
+          <input type="text" id="phone" placeholder="مثلاً: 101 أو 059...">
+        </div>
+      </div>
+      <div>
+        <label><strong>شروط الاستفادة</strong></label>
+        <textarea id="eligibility" rows="2" placeholder="مثلاً: متاح للجميع مجاناً..."></textarea>
+      </div>
+      <div>
+        <label><strong>ملاحظات إضافية</strong></label>
+        <textarea id="notes" rows="2" placeholder="أي تفاصيل أخرى مفيدة للمواطنين..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button id="saveBtn" class="btn btn-primary" style="flex:1;">حفظ الخدمة</button>
+        <a href="admin-services.html" class="btn btn-outline">إلغاء</a>
+      </div>
+      <p id="msg" style="color:#0f766e; font-weight:bold; margin:4px 0 0;"></p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { auth, db } from "./firebase-config.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { collection, addDoc, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const editId = new URLSearchParams(window.location.search).get("id");
+
+  onAuthStateChanged(auth, user => {
+    if (!user) window.location.href = "admin-login.html";
+    else if (editId) loadForEdit();
+  });
+
+  async function loadForEdit() {
+    document.getElementById("pageTitle").textContent = "تعديل بيانات الخدمة";
+    document.getElementById("saveBtn").textContent = "حفظ التعديلات";
+
+    const snap = await getDoc(doc(db, "services", editId));
+    if (!snap.exists()) return;
+    const s = snap.data();
+
+    document.getElementById("name").value = s.name || "";
+    document.getElementById("category").value = s.category || "صحة";
+    document.getElementById("area").value = s.area || "مدينة غزة";
+    document.getElementById("status").value = s.status || "متاحة";
+    document.getElementById("address").value = s.address || "";
+    document.getElementById("hours").value = s.hours || "";
+    document.getElementById("phone").value = s.phone || "";
+    document.getElementById("eligibility").value = s.eligibility || "";
+    document.getElementById("notes").value = s.notes || "";
+  }
+
+  document.getElementById("saveBtn").addEventListener("click", async () => {
+    const name = document.getElementById("name").value.trim();
+    if (!name) return alert("يرجى إدخال اسم الخدمة.");
+
+    const data = {
+      name,
+      category: document.getElementById("category").value,
+      area: document.getElementById("area").value,
+      status: document.getElementById("status").value,
+      address: document.getElementById("address").value.trim(),
+      hours: document.getElementById("hours").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      eligibility: document.getElementById("eligibility").value.trim(),
+      notes: document.getElementById("notes").value.trim()
+    };
+
+    try {
+      if (editId) {
+        await updateDoc(doc(db, "services", editId), data);
+        document.getElementById("msg").textContent = "تم تحديث الخدمة بنجاح! جاري التحويل...";
+      } else {
+        await addDoc(collection(db, "services"), data);
+        document.getElementById("msg").textContent = "تمت إضافة الخدمة بنجاح! جاري التحويل...";
+      }
+      setTimeout(() => { window.location.href = "admin-services.html"; }, 1000);
+    } catch (e) {
+      alert("حدث خطأ أثناء الحفظ: " + e.message);
+    }
+  });
+</script>
+
+</body>
+</html>

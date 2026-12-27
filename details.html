@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الخدمة | دليل غزة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="brand">
+    <span>دليل غزة | Gaza Guide</span>
+    <img src="images/lego.jpeg" alt="شعار دليل غزة" class="brand-logo">
+  </a>
+  <div class="links">
+    <a href="index.html">الرئيسية</a>
+    <a href="explore.html">استكشاف الخدمات</a>
+    <a href="about.html">عن المنصة</a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="admin-login.html" class="btn-nav">لوحة المسؤول</a>
+  </div>
+</nav>
+
+<div class="container">
+  <a href="explore.html" class="btn btn-outline" style="margin-bottom:16px;">← العودة لاستكشاف الخدمات</a>
+  <div id="detailsBox" class="box">
+    <div class="empty-msg">جاري تحميل تفاصيل الخدمة...</div>
+  </div>
+</div>
+
+<footer>
+  جميع الحقوق محفوظة © 2026 - مشروع دليل غزة (Gaza Guide)
+</footer>
+
+<script type="module">
+  import { db } from "./firebase-config.js";
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const id = new URLSearchParams(window.location.search).get("id");
+  const box = document.getElementById("detailsBox");
+
+  function categoryBadge(cat) {
+    const c = cat || "عام";
+    let cls = "";
+    if (c === "صحة") cls = "cat-health";
+    else if (c === "مياه") cls = "cat-water";
+    else if (c === "كهرباء") cls = "cat-power";
+    else if (c === "إغاثة") cls = "cat-relief";
+    else if (c === "تعليم") cls = "cat-edu";
+    return `<span class="badge ${cls}">${c}</span>`;
+  }
+
+  function statusBadge(status) {
+    const s = status || "متاحة";
+    if (s === "متاحة") {
+      return `<span class="badge status-available">✔ متاحة</span>`;
+    } else if (s === "متوقفة") {
+      return `<span class="badge status-unavailable">✖ متوقفة</span>`;
+    } else if (s === "محدودة") {
+      return `<span class="badge status-limited">محدودة</span>`;
+    }
+    return `<span class="badge status-limited">${s}</span>`;
+  }
+
+  async function loadDetails() {
+    if (!id) {
+      box.innerHTML = `<div class="empty-msg">لم يتم تحديد خدمة.</div>`;
+      return;
+    }
+    try {
+      const snap = await getDoc(doc(db, "services", id));
+      if (!snap.exists()) {
+        box.innerHTML = `<div class="empty-msg">هذه الخدمة غير موجودة أو تم حذفها.</div>`;
+        return;
+      }
+      const s = snap.data();
+      box.innerHTML = `
+        <div class="badges">
+          ${categoryBadge(s.category)}
+          ${statusBadge(s.status)}
+        </div>
+        <h1 style="margin-top:8px;">${s.name || ""}</h1>
+        <hr style="border:none; border-top:1px solid #e5e7eb; margin:16px 0;">
+        <p><strong>المنطقة / المحافظة:</strong> ${s.area || "-"}</p>
+        <p><strong>العنوان التفصيلي:</strong> ${s.address || "-"}</p>
+        <p><strong>أوقات العمل:</strong> ${s.hours || "-"}</p>
+        <p><strong>رقم التواصل:</strong> ${s.phone || "-"}</p>
+        <p><strong>شروط الاستفادة:</strong> ${s.eligibility || "متاح للجميع حسب الإمكانية."}</p>
+        <p><strong>ملاحظات إضافية:</strong> ${s.notes || "لا توجد ملاحظات."}</p>
+      `;
+    } catch (e) {
+      box.innerHTML = `<div class="empty-msg">خطأ في تحميل التفاصيل: ${e.message}</div>`;
+    }
+  }
+
+  loadDetails();
+</script>
+
+</body>
+</html>

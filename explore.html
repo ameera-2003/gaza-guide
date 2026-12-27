@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استكشاف الخدمات | دليل غزة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="brand">
+    <span>دليل غزة | Gaza Guide</span>
+    <img src="images/lego.jpeg" alt="شعار دليل غزة" class="brand-logo">
+  </a>
+  <div class="links">
+    <a href="index.html">الرئيسية</a>
+    <a href="explore.html" class="active">استكشاف الخدمات</a>
+    <a href="about.html">عن المنصة</a>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="admin-login.html" class="btn-nav">لوحة المسؤول</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h1 class="section-title" style="margin-top:8px;">استكشاف جميع الخدمات</h1>
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="ابحث بالاسم أو العنوان...">
+    <select id="categoryFilter">
+      <option value="">كل التصنيفات</option>
+      <option value="صحة">صحة</option>
+      <option value="مياه">مياه</option>
+      <option value="كهرباء">كهرباء</option>
+      <option value="إغاثة">إغاثة</option>
+      <option value="تعليم">تعليم</option>
+    </select>
+    <select id="areaFilter">
+      <option value="">كل المناطق</option>
+      <option value="شمال غزة">شمال غزة</option>
+      <option value="مدينة غزة">مدينة غزة</option>
+      <option value="الوسطى">الوسطى</option>
+      <option value="خان يونس">خان يونس</option>
+      <option value="رفح">رفح</option>
+    </select>
+    <select id="statusFilter">
+      <option value="">كل الحالات</option>
+      <option value="متاحة">متاحة</option>
+      <option value="محدودة">محدودة</option>
+      <option value="متوقفة">متوقفة</option>
+    </select>
+  </div>
+
+  <p id="resultsCount" style="color:#555; font-size:14px;"></p>
+  <div id="servicesList" class="grid">
+    <div class="empty-msg">جاري تحميل الخدمات...</div>
+  </div>
+</div>
+
+<footer>
+  جميع الحقوق محفوظة © 2026 - مشروع دليل غزة (Gaza Guide)
+</footer>
+
+<script type="module">
+  import { db } from "./firebase-config.js";
+  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const params = new URLSearchParams(window.location.search);
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const areaFilter = document.getElementById("areaFilter");
+  const statusFilter = document.getElementById("statusFilter");
+
+  if (params.get("q")) searchInput.value = params.get("q");
+  if (params.get("cat")) categoryFilter.value = params.get("cat");
+  if (params.get("area")) areaFilter.value = params.get("area");
+
+  let allServices = [];
+
+  function categoryBadge(cat) {
+    const c = cat || "عام";
+    let cls = "";
+    if (c === "صحة") cls = "cat-health";
+    else if (c === "مياه") cls = "cat-water";
+    else if (c === "كهرباء") cls = "cat-power";
+    else if (c === "إغاثة") cls = "cat-relief";
+    else if (c === "تعليم") cls = "cat-edu";
+    return `<span class="badge ${cls}">${c}</span>`;
+  }
+
+  function statusBadge(status) {
+    const s = status || "متاحة";
+    if (s === "متاحة") {
+      return `<span class="badge status-available">✔ متاحة</span>`;
+    } else if (s === "متوقفة") {
+      return `<span class="badge status-unavailable">✖ متوقفة</span>`;
+    } else if (s === "محدودة") {
+      return `<span class="badge status-limited">محدودة</span>`;
+    }
+    return `<span class="badge status-limited">${s}</span>`;
+  }
+
+  function render() {
+    const q = searchInput.value.trim().toLowerCase();
+    const cat = categoryFilter.value;
+    const area = areaFilter.value;
+    const st = statusFilter.value;
+
+    const filtered = allServices.filter(s => {
+      const sStatus = s.status || "متاحة";
+      const matchQ = !q ||
+        (s.name || "").toLowerCase().includes(q) ||
+        (s.address || "").toLowerCase().includes(q) ||
+        (s.area || "").toLowerCase().includes(q);
+      const matchCat = !cat || s.category === cat;
+      const matchArea = !area || s.area === area;
+      const matchSt = !st || sStatus === st;
+      return matchQ && matchCat && matchArea && matchSt;
+    });
+
+    document.getElementById("resultsCount").textContent = `عدد النتائج: ${filtered.length} خدمة`;
+    const listEl = document.getElementById("servicesList");
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-msg">لا توجد خدمات تطابق خيارات البحث الحالية.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(s => `
+      <div class="card">
+        <div class="badges">
+          ${categoryBadge(s.category)}
+          ${statusBadge(s.status)}
+        </div>
+        <h3>${s.name || ""}</h3>
+        <p><strong>المنطقة:</strong> ${s.area || "-"}</p>
+        <p><strong>العنوان:</strong> ${s.address || "-"}</p>
+        <p><strong>أوقات العمل:</strong> ${s.hours || "-"}</p>
+        <div style="margin-top:12px;">
+          <a href="details.html?id=${s.id}" class="btn btn-primary" style="width:100%;">عرض التفاصيل</a>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function init() {
+    try {
+      const snap = await getDocs(collection(db, "services"));
+      allServices = [];
+      snap.forEach(d => allServices.push({ id: d.id, ...d.data() }));
+      render();
+    } catch (e) {
+      document.getElementById("servicesList").innerHTML = `<div class="empty-msg">خطأ في التحميل: ${e.message}</div>`;
+    }
+  }
+
+  [searchInput, categoryFilter, areaFilter, statusFilter].forEach(el => {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل دخول المسؤول | دليل غزة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar admin-nav">
+  <a href="index.html" class="brand">دليل غزة | لوحة المسؤول</a>
+  <div class="links">
+    <a href="index.html">عرض الموقع</a>
+  </div>
+</nav>
+
+<div class="container" style="max-width:450px; margin-top:50px;">
+  <div class="box">
+    <h2 style="margin-top:0; text-align:center;">تسجيل دخول المسؤول</h2>
+    <p style="text-align:center; color:#666; font-size:14px;">أدخل بيانات المسؤول لإدارة الخدمات</p>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+      <input type="email" id="email" placeholder="البريد الإلكتروني (admin@gazaguide.com)">
+      <input type="password" id="password" placeholder="كلمة المرور">
+      <button id="loginBtn" class="btn btn-primary" style="width:100%;">دخول</button>
+    </div>
+    <p id="err" style="color:#dc2626; font-size:14px; text-align:center; margin-top:10px;"></p>
+  </div>
+</div>
+
+<script type="module">
+  import { auth } from "./firebase-config.js";
+  import { signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  onAuthStateChanged(auth, user => {
+    if (user) window.location.href = "admin-dashboard.html";
+  });
+
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const errEl = document.getElementById("err");
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.location.href = "admin-dashboard.html";
+    } catch (e) {
+      errEl.textContent = "بيانات الدخول غير صحيحة، تأكد من البريد الإلكتروني وكلمة المرور.";
+    }
+  });
+</script>
+
+</body>
+</html>
