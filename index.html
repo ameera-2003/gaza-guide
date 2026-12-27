@@ -110,8 +110,7 @@
 </footer>
 
 <script type="module">
-  import { db } from "./firebase-config.js";
-  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  
 
   document.getElementById("goSearch").addEventListener("click", () => {
     const q = encodeURIComponent(document.getElementById("quickSearch").value.trim());
@@ -145,10 +144,9 @@
   async function loadFeatured() {
     const container = document.getElementById("featuredList");
     try {
-      const snap = await getDocs(collection(db, "services"));
-      const items = [];
-      snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-
+    const res = await fetch("https://gaza-guide-api.onrender.com/api/services");
+    if (!res.ok) throw new Error(res.status);
+     const items = await res.json();
       const available = items.filter(i => (i.status || "متاحة") === "متاحة").slice(0, 6);
       const list = available.length > 0 ? available : items.slice(0, 6);
 
