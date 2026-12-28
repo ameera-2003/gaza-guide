@@ -4,24 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>استكشاف الخدمات | دليل غزة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav class="navbar">
-  <a href="index.html" class="brand">
-    <span>دليل غزة | Gaza Guide</span>
-    <img src="images/lego.jpeg" alt="شعار دليل غزة" class="brand-logo">
-  </a>
+  <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="" class="brand-logo"><span></span></a>
   <div class="links">
-    <a href="index.html">الرئيسية</a>
-    <a href="explore.html" class="active">استكشاف الخدمات</a>
+    <a href="index.html" >الرئيسية</a>
+    <a href="explore.html" class="active" >الخدمات</a>
     <a href="about.html">عن المنصة</a>
     <a href="contact.html">تواصل معنا</a>
-    <a href="admin-login.html" class="btn-nav">لوحة المسؤول</a>
   </div>
 </nav>
 
@@ -32,6 +25,7 @@
     <select id="categoryFilter">
       <option value="">كل التصنيفات</option>
       <option value="صحة">صحة</option>
+      <option value="إيواء">إيواء</option>
       <option value="مياه">مياه</option>
       <option value="كهرباء">كهرباء</option>
       <option value="إغاثة">إغاثة</option>
@@ -57,10 +51,20 @@
   <div id="servicesList" class="grid">
     <div class="empty-msg">جاري تحميل الخدمات...</div>
   </div>
+  <nav id="pager" class="pager" aria-label="صفحات النتائج"></nav>
 </div>
 
-<footer>
-  جميع الحقوق محفوظة © 2026 - مشروع دليل غزة (Gaza Guide)
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <a href="index.html" class="footer-brand"><img src="images/logo.png" alt="">دليل غزة</a>
+      <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
+    </div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="contact.html">تواصل معنا</a></div>
+    <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
+    <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
+  </div>
+  <div class="copy"><span>جميع الحقوق محفوظة © 2026 دليل غزة (Gaza Guide)</span><a href="admin-login.html">دخول المسؤول</a></div>
 </footer>
 
 <script type="module">
@@ -76,28 +80,28 @@
   if (params.get("area")) areaFilter.value = params.get("area");
 
   let allServices = [];
+  const PER_PAGE = 20;
+  let page = 1;
 
-  function categoryBadge(cat) {
-    const c = cat || "عام";
-    let cls = "";
-    if (c === "صحة") cls = "cat-health";
-    else if (c === "مياه") cls = "cat-water";
-    else if (c === "كهرباء") cls = "cat-power";
-    else if (c === "إغاثة") cls = "cat-relief";
-    else if (c === "تعليم") cls = "cat-edu";
-    return `<span class="badge ${cls}">${c}</span>`;
-  }
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const CATS = { "صحة":["health","cat-health"], "مياه":["water","cat-water"], "كهرباء":["power","cat-power"],
+                 "إغاثة":["aid","cat-relief"], "تعليم":["school","cat-edu"], "إيواء":["shelter","cat-shelter"] };
+  const STATUS = { "متاحة":"status-available", "متوقفة":"status-unavailable" };
 
-  function statusBadge(status) {
-    const s = status || "متاحة";
-    if (s === "متاحة") {
-      return `<span class="badge status-available">✔ متاحة</span>`;
-    } else if (s === "متوقفة") {
-      return `<span class="badge status-unavailable">✖ متوقفة</span>`;
-    } else if (s === "محدودة") {
-      return `<span class="badge status-limited">محدودة</span>`;
-    }
-    return `<span class="badge status-limited">${s}</span>`;
+  function card(s) {
+    const [icon, cls] = CATS[s.category] || ["aid", ""];
+    const status = s.status || "متاحة";
+    const src = s.image || `images/services/${icon}.jpg`;
+    const pic = `<img class="service-pic" src="${esc(src)}" alt="${esc(s.name)}" onerror="this.onerror=null;this.className='service-pic placeholder';this.src='images/icons/${icon}.svg'">`;
+    return `<article class="card service">${pic}<div class="service-body">
+      <div class="badges"><span class="badge ${cls}">${esc(s.category || "عام")}</span><span class="badge ${STATUS[status] || "status-limited"}">${esc(status)}</span></div>
+      <h3>${esc(s.name)}</h3>
+      <p>المنطقة: ${esc(s.area || "-")}</p>
+      <p>العنوان: ${esc(s.address || "-")}</p>
+      <p>أوقات العمل: ${esc(s.hours || "-")}</p>
+      <a href="details.html?id=${encodeURIComponent(s.id)}" class="btn btn-primary">عرض التفاصيل</a>
+    </div></article>`;
   }
 
   function render() {
@@ -122,32 +126,44 @@
     const listEl = document.getElementById("servicesList");
 
     if (filtered.length === 0) {
+      $("pager").innerHTML = "";
       listEl.innerHTML = `<div class="empty-msg">لا توجد خدمات تطابق خيارات البحث الحالية.</div>`;
       return;
     }
 
-    listEl.innerHTML = filtered.map(s => `
-      <div class="card">
-        <div class="badges">
-          ${categoryBadge(s.category)}
-          ${statusBadge(s.status)}
-        </div>
-        <h3>${s.name || ""}</h3>
-        <p><strong>المنطقة:</strong> ${s.area || "-"}</p>
-        <p><strong>العنوان:</strong> ${s.address || "-"}</p>
-        <p><strong>أوقات العمل:</strong> ${s.hours || "-"}</p>
-        <div style="margin-top:12px;">
-          <a href="details.html?id=${s.id}" class="btn btn-primary" style="width:100%;">عرض التفاصيل</a>
-        </div>
-      </div>
-    `).join("");
+    const pages = Math.ceil(filtered.length / PER_PAGE);
+    page = Math.min(page, pages);
+    listEl.innerHTML = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(card).join("");
+    renderPager(pages);
   }
+
+  function renderPager(pages) {
+    const btn = (label, n, off, cur) => `<button type="button" data-p="${n}" ${off ? "disabled" : ""} ${cur ? 'aria-current="page"' : ""}>${label}</button>`;
+    // الأولى والأخيرة وما حول الصفحة الحالية
+    const nums = [...Array(pages)].map((_, i) => i + 1).filter(n => n === 1 || n === pages || Math.abs(n - page) <= 1);
+    $("pager").innerHTML = pages < 2 ? "" :
+      btn("السابق", page - 1, page === 1) +
+      nums.map((n, i) => (i && n - nums[i - 1] > 1 ? "<span>…</span>" : "") + btn(n, n, false, n === page)).join("") +
+      btn("التالي", page + 1, page === pages);
+  }
+
+  $("pager").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    page = Number(b.dataset.p);
+    render();
+    $("resultsCount").scrollIntoView();
+  });
 
   async function init() {
     try {
-      const res = await fetch("https://gaza-guide-api.onrender.com/api/services");
-if (!res.ok) throw new Error(res.status);
-allServices = await res.json();
+      if (params.has("preview")) {
+        allServices = Array.from({length:45}, (_,i) => ["مياه","صحة","إيواء","إغاثة","كهرباء","تعليم"][i%6]).map((c,i) => ({ id:i+1, category:c, name:`بيانات تجريبية ${i+1}: ${c}`, area:"الوسطى", status:"متاحة" }));
+      } else {
+        const res = await fetch("https://gaza-guide-api.onrender.com/api/services");
+        if (!res.ok) throw new Error(res.status);
+        allServices = await res.json();
+      }
       render();
     } catch (e) {
       document.getElementById("servicesList").innerHTML = `<div class="empty-msg">خطأ في التحميل: ${e.message}</div>`;
@@ -155,8 +171,7 @@ allServices = await res.json();
   }
 
   [searchInput, categoryFilter, areaFilter, statusFilter].forEach(el => {
-    el.addEventListener("input", render);
-    el.addEventListener("change", render);
+    el.addEventListener("input", () => { page = 1; render(); });
   });
 
   init();

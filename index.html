@@ -4,178 +4,164 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>دليل غزة | Gaza Guide</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <nav class="navbar">
-  <a href="index.html" class="brand">
-    <span>دليل غزة | Gaza Guide</span>
-    <img src="images/lego.jpeg" alt="شعار دليل غزة" class="brand-logo">
-  </a>
+  <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="" class="brand-logo"><span></span></a>
   <div class="links">
     <a href="index.html" class="active">الرئيسية</a>
-    <a href="explore.html">استكشاف الخدمات</a>
+    <a href="explore.html">الخدمات</a>
     <a href="about.html">عن المنصة</a>
-    <a href="contact.html">تواصل معنا</a>
-    <a href="admin-login.html" class="btn-nav">لوحة المسؤول</a>
+    <a href="#contact">تواصل معنا</a>
   </div>
 </nav>
 
-<div class="container">
-  <section class="hero">
+<section class="hero" aria-label="البحث عن الخدمات">
+  <div class="slides" aria-hidden="true">
+    <div class="slide on" style="--img:url('images/hero-bg.png')"></div>
+    <div class="slide" style="--img:url('images/hero-2.jpg')"></div>
+    <div class="slide" style="--img:url('images/hero-3.jpg')"></div>
+  </div>
+  <div class="hero-content">
     <h1>دليلك السريع للخدمات الأساسية في قطاع غزة</h1>
-    <p>ابحث عن أقرب نقطة مياه، مستشفى، مركز إغاثة، كهرباء أو تعليم بسهولة وحالة توفرها المحدّثة</p>
-
-    <div class="hero-search-wrap">
+    <p>ابحث عن أقرب نقطة مياه أو مركز صحي أو إغاثة أو إيواء، واطلع على حالة توفرها</p>
+    <form id="searchForm" class="hero-search-wrap">
       <div class="hero-search-box">
-        <!-- حقل البحث مع أيقونة المكبر -->
-        <div class="search-field">
-          <svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="quickSearch" placeholder="ابحث عن خدمة (مثلاً: الشفاء، مياه، مدرسة)...">
-        </div>
-
+        <div class="search-field"><svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="search" id="quickSearch" placeholder="ابحث عن خدمة (مياه، مدرسة...)" aria-label="بحث"></div>
         <span class="search-divider"></span>
-
-        <!-- قائمة المناطق مع أيقونة الموقع -->
-        <div class="area-field">
-          <svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          <select id="quickArea">
+        <div class="area-field"><svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="quickArea" aria-label="المنطقة">
             <option value="">كل المناطق</option>
-            <option value="شمال غزة">شمال غزة</option>
-            <option value="مدينة غزة">مدينة غزة</option>
-            <option value="الوسطى">الوسطى</option>
-            <option value="خان يونس">خان يونس</option>
-            <option value="رفح">رفح</option>
+            <option>شمال غزة</option>
+            <option>مدينة غزة</option>
+            <option>الوسطى</option>
+            <option>خان يونس</option>
+            <option>رفح</option>
           </select>
         </div>
       </div>
+      <button class="hero-search-btn"><svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>بحث</span></button>
+    </form>
+    </div>
+</section>
 
-      <!-- زر البحث مع أيقونة المكبر البيضاء -->
-      <button id="goSearch" class="hero-search-btn">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <span>بحث</span>
-      </button>
+<main class="container">
+  
+
+  <h2 class="section-title">تصفح حسب نوع الخدمة</h2>
+  <div class="cat-grid">
+    <a href="explore.html?cat=صحة" class="cat-card"><img src="images/health.svg" alt="">صحة</a>
+    <a href="explore.html?cat=مياه" class="cat-card"><img src="images/water.svg" alt="">مياه</a>
+    <a href="explore.html?cat=إيواء" class="cat-card"><img src="images/shelter.svg" alt="">إيواء</a>
+    <a href="explore.html?cat=إغاثة" class="cat-card"><img src="images/aid.svg" alt="">إغاثة</a>
+    <a href="explore.html?cat=كهرباء" class="cat-card"><img src="images/power.svg" alt="">كهرباء</a>
+    <a href="explore.html?cat=تعليم" class="cat-card"><img src="images/school.svg" alt="">تعليم</a>
+  </div>
+
+  <div class="section-head">
+    <h2 class="section-title">أبرز الخدمات المتاحة</h2>
+    <a href="explore.html" class="btn btn-outline">عرض جميع الخدمات</a>
+  </div>
+  <div id="featuredList" class="grid"><div class="empty-msg">جاري تحميل الخدمات...</div></div>
+
+
+<section id="contact" class="contact">
+    <div class="contact-info">
+      <span class="contact-kicker">تواصل معنا</span>
+      <h2>ساعدنا ليبقى الدليل محدّثاً</h2>
+      <p>إذا كنت تمثل مبادرة أو مؤسسة أو نقطة خدمة في قطاع غزة، راسلنا لنضيفها أو نعدّل بياناتها في دليل غزة.</p>
+      <ul>
+        <li><span class="ci-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><strong>نطاق الخدمة</strong><span>قطاع غزة، فلسطين</span></div></li>
+        <li><span class="ci-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>ساعات الدعم</strong><span>يومياً من 9:00 صباحاً حتى 9:00 مساءً</span></div></li>
+        <li><span class="ci-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><strong>البريد الإلكتروني</strong><a href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div></li>
+      </ul>
+    </div>
+    <div class="contact-side">
+      <form id="contactForm" class="contact-form">
+        <input name="الاسم" placeholder="الاسم الكامل" aria-label="الاسم الكامل" autocomplete="name" required>
+        <input type="email" name="البريد" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" autocomplete="email" required>
+        <input type="tel" name="الهاتف" placeholder="رقم الهاتف (اختياري)" aria-label="رقم الهاتف" autocomplete="tel">
+        <textarea name="الرسالة" rows="5" placeholder="اكتب اسم الخدمة وتصنيفها ومنطقتها وعنوانها ومواعيد العمل وحالة التوفر" aria-label="الرسالة" required></textarea>
+        <button>إرسال الرسالة</button>
+        <small>سيفتح تطبيق البريد لديك برسالة جاهزة للإرسال.</small>
+      </form>
     </div>
   </section>
 
-  <h2 class="section-title">تصفح حسب التصنيف</h2>
-  <div class="cat-grid">
-    <a href="explore.html?cat=صحة" class="cat-card">
-      <span class="cat-icon icon-health">🏥</span>
-      <span>صحة</span>
-    </a>
-    <a href="explore.html?cat=مياه" class="cat-card">
-      <span class="cat-icon icon-water">💧</span>
-      <span>مياه</span>
-    </a>
-    <a href="explore.html?cat=كهرباء" class="cat-card">
-      <span class="cat-icon icon-power">⚡</span>
-      <span>كهرباء</span>
-    </a>
-    <a href="explore.html?cat=إغاثة" class="cat-card">
-      <span class="cat-icon icon-relief">📦</span>
-      <span>إغاثة</span>
-    </a>
-    <a href="explore.html?cat=تعليم" class="cat-card">
-      <span class="cat-icon icon-edu">📚</span>
-      <span>تعليم</span>
-    </a>
-  </div>
 
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-    <h2 class="section-title" style="margin:0;">أبرز الخدمات المتاحة</h2>
-    <a href="explore.html" class="btn btn-outline">عرض جميع الخدمات ←</a>
-  </div>
+</main>
 
-  <div id="featuredList" class="grid">
-    <div class="empty-msg">جاري تحميل الخدمات...</div>
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <a href="index.html" class="footer-brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt=""> </a>
+      <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
+    </div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="contact.html">تواصل معنا</a></div>
+    <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
+    <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
   </div>
-</div>
-
-<footer>
-  جميع الحقوق محفوظة © 2026 - مشروع دليل غزة (Gaza Guide)
+  <div class="copy"><span>جميع الحقوق محفوظة © 2026 دليل غزة (Gaza Guide)</span><a href="admin-login.html">دخول المسؤول</a></div>
 </footer>
 
 <script type="module">
-  
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const CATS = { "صحة":["health","cat-health"], "مياه":["water","cat-water"], "كهرباء":["power","cat-power"],
+                 "إغاثة":["aid","cat-relief"], "تعليم":["school","cat-edu"], "إيواء":["shelter","cat-shelter"] };
+  const STATUS = { "متاحة":"status-available", "متوقفة":"status-unavailable" };
 
-  document.getElementById("goSearch").addEventListener("click", () => {
-    const q = encodeURIComponent(document.getElementById("quickSearch").value.trim());
-    const area = encodeURIComponent(document.getElementById("quickArea").value);
+  $("searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const q = encodeURIComponent($("quickSearch").value.trim());
+    const area = encodeURIComponent($("quickArea").value);
     window.location.href = `explore.html?q=${q}&area=${area}`;
   });
 
-  function categoryBadge(cat) {
-    const c = cat || "عام";
-    let cls = "";
-    if (c === "صحة") cls = "cat-health";
-    else if (c === "مياه") cls = "cat-water";
-    else if (c === "كهرباء") cls = "cat-power";
-    else if (c === "إغاثة") cls = "cat-relief";
-    else if (c === "تعليم") cls = "cat-edu";
-    return `<span class="badge ${cls}">${c}</span>`;
+  function card(s) {
+    const [icon, cls] = CATS[s.category] || ["aid", ""];
+    const status = s.status || "متاحة";
+    const src = s.image || `images/services/${icon}.jpg`;
+    const pic = `<img class="service-pic" src="${esc(src)}" alt="${esc(s.name)}" onerror="this.onerror=null;this.className='service-pic placeholder';this.src='images/icons/${icon}.svg'">`;
+    return `<article class="card service">${pic}<div class="service-body">
+      <div class="badges"><span class="badge ${cls}">${esc(s.category || "عام")}</span><span class="badge ${STATUS[status] || "status-limited"}">${esc(status)}</span></div>
+      <h3>${esc(s.name)}</h3>
+      <p>المنطقة: ${esc(s.area || "-")}</p>
+      <p>أوقات العمل: ${esc(s.hours || "-")}</p>
+      <a href="details.html?id=${encodeURIComponent(s.id)}" class="btn btn-primary">عرض التفاصيل</a>
+    </div></article>`;
   }
 
-  function statusBadge(status) {
-    const s = status || "متاحة";
-    if (s === "متاحة") {
-      return `<span class="badge status-available">✔ متاحة</span>`;
-    } else if (s === "متوقفة") {
-      return `<span class="badge status-unavailable">✖ متوقفة</span>`;
-    } else if (s === "محدودة") {
-      return `<span class="badge status-limited">محدودة</span>`;
-    }
-    return `<span class="badge status-limited">${s}</span>`;
-  }
+  // معاينة التصميم فقط: index.html?preview
+  const SAMPLES = ["مياه","صحة","إيواء","إغاثة","كهرباء","تعليم"].map((c,i) => ({ id:i+1, category:c, name:`بيانات تجريبية: ${c}`, area:"الوسطى", hours:"-", status:"متاحة" }));
 
   async function loadFeatured() {
-    const container = document.getElementById("featuredList");
+    const box = $("featuredList");
     try {
-    const res = await fetch("https://gaza-guide-api.onrender.com/api/services");
-    if (!res.ok) throw new Error(res.status);
-     const items = await res.json();
-      const available = items.filter(i => (i.status || "متاحة") === "متاحة").slice(0, 6);
-      const list = available.length > 0 ? available : items.slice(0, 6);
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="empty-msg">لا توجد خدمات مضافة حالياً.</div>`;
-        return;
+      let items = SAMPLES;
+      if (!new URLSearchParams(location.search).has("preview")) {
+        const res = await fetch("https://gaza-guide-api.onrender.com/api/services");
+        if (!res.ok) throw new Error(res.status);
+        items = await res.json();
       }
-
-      container.innerHTML = list.map(s => `
-        <div class="card">
-          <div class="badges">
-            ${categoryBadge(s.category)}
-            ${statusBadge(s.status)}
-          </div>
-          <h3>${s.name || ""}</h3>
-          <p><strong>المنطقة:</strong> ${s.area || "-"}</p>
-          <p><strong>أوقات العمل:</strong> ${s.hours || "-"}</p>
-          <div style="margin-top:12px;">
-            <a href="details.html?id=${s.id}" class="btn btn-primary" style="width:100%;">عرض التفاصيل</a>
-          </div>
-        </div>
-      `).join("");
+      const available = items.filter(i => (i.status || "متاحة") === "متاحة");
+      const list = (available.length ? available : items).slice(0, 6);
+      box.innerHTML = list.length ? list.map(card).join("") : `<div class="empty-msg">لا توجد خدمات مضافة حالياً.</div>`;
     } catch (e) {
-      container.innerHTML = `<div class="empty-msg">خطأ في تحميل البيانات: ${e.message}</div>`;
+      box.innerHTML = `<div class="empty-msg">تعذر تحميل الخدمات. تحقق من الاتصال ثم أعد تحميل الصفحة.</div>`;
     }
   }
-
   loadFeatured();
-</script>
 
+  const slides = document.querySelectorAll(".slide");
+  let cur = 0;
+  setInterval(() => {
+    slides[cur].classList.remove("on");
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add("on");
+  }, 3000);
+</script>
 </body>
 </html>
