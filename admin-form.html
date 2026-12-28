@@ -8,92 +8,98 @@
 </head>
 <body>
 
-<nav class="navbar admin-nav">
-  <a href="admin-dashboard.html" class="brand">لوحة التحكم | دليل غزة</a>
-  <div class="links">
+<nav class="navbar">
+   <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="دليل غزة" class="brand-logo"><span></span></a>
+  <div class="links admin-links">
     <a href="admin-dashboard.html">الإحصائيات</a>
     <a href="admin-services.html">إدارة الخدمات</a>
-    <a href="admin-form.html" class="active">+ إضافة خدمة</a>
+    <a href="admin-form.html"  class="active">إضافة خدمة</a>
     <a href="index.html">عرض الموقع</a>
+    <button id="logoutBtn" class="btn btn-danger">خروج</button>
   </div>
 </nav>
 
-<div class="container" style="max-width:700px;">
-  <div class="box">
-    <h1 id="pageTitle" style="margin-top:0;">إضافة خدمة جديدة</h1>
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <div>
-        <label><strong>اسم الخدمة *</strong></label>
-        <input type="text" id="name" placeholder="مثلاً: مستشفى الشفاء">
-      </div>
-      <div class="controls" style="margin-bottom:0;">
-        <div>
-          <label><strong>التصنيف *</strong></label>
-          <select id="category">
-            <option value="صحة">صحة</option>
-            <option value="مياه">مياه</option>
-            <option value="كهرباء">كهرباء</option>
-            <option value="إغاثة">إغاثة</option>
-            <option value="تعليم">تعليم</option>
-          </select>
-        </div>
-        <div>
-          <label><strong>المنطقة / المحافظة *</strong></label>
-          <select id="area">
-            <option value="شمال غزة">شمال غزة</option>
-            <option value="مدينة غزة">مدينة غزة</option>
-            <option value="الوسطى">الوسطى</option>
-            <option value="خان يونس">خان يونس</option>
-            <option value="رفح">رفح</option>
-          </select>
-        </div>
-        <div>
-          <label><strong>حالة التوفر *</strong></label>
-          <select id="status">
-            <option value="متاحة">متاحة</option>
-            <option value="محدودة">محدودة</option>
-            <option value="متوقفة">متوقفة</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label><strong>العنوان التفصيلي</strong></label>
-        <input type="text" id="address" placeholder="مثلاً: شارع الوحدة - مقابل ...">
-      </div>
-      <div class="controls" style="margin-bottom:0;">
-        <div>
-          <label><strong>أوقات العمل</strong></label>
-          <input type="text" id="hours" placeholder="مثلاً: 24 ساعة أو 8ص - 2م">
-        </div>
-        <div>
-          <label><strong>رقم التواصل</strong></label>
-          <input type="text" id="phone" placeholder="مثلاً: 101 أو 059...">
-        </div>
-      </div>
-      <div>
-        <label><strong>شروط الاستفادة</strong></label>
-        <textarea id="eligibility" rows="2" placeholder="مثلاً: متاح للجميع مجاناً..."></textarea>
-      </div>
-      <div>
-        <label><strong>ملاحظات إضافية</strong></label>
-        <textarea id="notes" rows="2" placeholder="أي تفاصيل أخرى مفيدة للمواطنين..."></textarea>
-      </div>
+<main class="container">
+  <div class="dash-head">
+    <div><h1 id="pageTitle">إضافة خدمة جديدة</h1><p>الحقول المعلّمة بـ * مطلوبة</p></div>
+    <a href="admin-services.html" class="btn btn-outline">العودة إلى الخدمات</a>
+  </div>
 
-      <div style="display:flex; gap:10px; margin-top:8px;">
-        <button id="saveBtn" class="btn btn-primary" style="flex:1;">حفظ الخدمة</button>
+  <div class="form-layout">
+    <form id="serviceForm" class="service-form">
+      <fieldset>
+        <legend>المعلومات الأساسية</legend>
+        <label class="wide">اسم الخدمة *<input id="name" required placeholder="مثلاً: نقطة مياه حي الرمال"></label>
+        <label>التصنيف *<select id="category"><option>صحة</option><option>مياه</option><option>إيواء</option><option>إغاثة</option><option>كهرباء</option><option>تعليم</option></select></label>
+        <label>المنطقة *<select id="area"><option>شمال غزة</option><option>مدينة غزة</option><option>الوسطى</option><option>خان يونس</option><option>رفح</option></select></label>
+        <div class="wide"><span class="field-title">حالة التوفر *</span><div class="chips"><label class="chip ok"><input type="radio" name="status" value="متاحة" checked><span>متاحة</span></label><label class="chip warn"><input type="radio" name="status" value="محدودة" ><span>محدودة</span></label><label class="chip off"><input type="radio" name="status" value="متوقفة" ><span>متوقفة</span></label></div></div>
+      </fieldset>
+      <fieldset>
+        <legend>الموقع والتواصل</legend>
+        <label class="wide">العنوان التفصيلي<input id="address" placeholder="الشارع وأقرب معلم"></label>
+        <label>أوقات العمل<input id="hours" placeholder="مثلاً: 8 ص - 2 م"></label>
+        <label>رقم التواصل<input id="phone" type="tel" placeholder="059..."></label>
+      </fieldset>
+      <fieldset>
+        <legend>تفاصيل إضافية</legend>
+        <label class="wide">شروط الاستفادة<textarea id="eligibility" rows="3" placeholder="مثلاً: متاح للجميع مجاناً"></textarea></label>
+        <label class="wide">ملاحظات<textarea id="notes" rows="3" placeholder="أي تفاصيل أخرى مفيدة للمواطنين"></textarea></label>
+        <label class="wide">رابط صورة المكان (اختياري)<input id="image" type="url" dir="ltr" placeholder="https://"></label>
+      </fieldset>
+      <p id="msg" class="form-msg" role="status"></p>
+      <div class="form-actions">
+        <button id="saveBtn" class="btn btn-primary">حفظ الخدمة</button>
         <a href="admin-services.html" class="btn btn-outline">إلغاء</a>
       </div>
-      <p id="msg" style="color:#0f766e; font-weight:bold; margin:4px 0 0;"></p>
-    </div>
+    </form>
+
   </div>
-</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <a href="index.html" class="footer-brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="دليل غزة" class="brand-logo"><span></span></a>
+      <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
+    </div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="index.html#contact">تواصل معنا</a></div>
+    <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
+    <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
+  </div>
+  <div class="copy"><span>جميع الحقوق محفوظة © 2026 دليل غزة (Gaza Guide)</span><a href="admin-login.html">دخول المسؤول</a></div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const CATS = { "صحة":["health","cat-health"], "مياه":["water","cat-water"], "كهرباء":["power","cat-power"],
+                 "إغاثة":["aid","cat-relief"], "تعليم":["school","cat-edu"], "إيواء":["shelter","cat-shelter"] };
+  const FIELDS = ["name","category","area","address","hours","phone","eligibility","notes","image"];
+  const form = $("serviceForm");
+
+  function readForm() {
+    const data = Object.fromEntries(FIELDS.map(f => [f, $(f).value.trim()]));
+    data.status = form.querySelector("[name=status]:checked").value;
+    return data;
+  }
+
+  form.addEventListener("submit", e => e.preventDefault());
+</script>
 
 <script type="module">
   import { auth, db } from "./firebase-config.js";
-  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { collection, addDoc, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const editId = new URLSearchParams(window.location.search).get("id");
+  const saveBtn = $("saveBtn");
+  const label = editId ? "حفظ التعديلات" : "حفظ الخدمة";
+  if (editId) {
+    $("pageTitle").textContent = "تعديل بيانات الخدمة";
+    saveBtn.disabled = true; // حتى تُحمّل البيانات، لمنع مسحها بحقول فارغة
+  }
+  saveBtn.textContent = label;
+  $("logoutBtn").addEventListener("click", () => signOut(auth));
 
   onAuthStateChanged(auth, user => {
     if (!user) window.location.href = "admin-login.html";
@@ -101,54 +107,37 @@
   });
 
   async function loadForEdit() {
-    document.getElementById("pageTitle").textContent = "تعديل بيانات الخدمة";
-    document.getElementById("saveBtn").textContent = "حفظ التعديلات";
-
-    const snap = await getDoc(doc(db, "services", editId));
-    if (!snap.exists()) return;
-    const s = snap.data();
-
-    document.getElementById("name").value = s.name || "";
-    document.getElementById("category").value = s.category || "صحة";
-    document.getElementById("area").value = s.area || "مدينة غزة";
-    document.getElementById("status").value = s.status || "متاحة";
-    document.getElementById("address").value = s.address || "";
-    document.getElementById("hours").value = s.hours || "";
-    document.getElementById("phone").value = s.phone || "";
-    document.getElementById("eligibility").value = s.eligibility || "";
-    document.getElementById("notes").value = s.notes || "";
+    try {
+      const snap = await getDoc(doc(db, "services", editId));
+      if (!snap.exists()) { $("msg").textContent = "هذه الخدمة غير موجودة."; return; }
+      const s = snap.data();
+      FIELDS.forEach(f => { if (s[f]) $(f).value = s[f]; });
+      const radio = [...form.querySelectorAll("[name=status]")].find(r => r.value === s.status);
+      if (radio) radio.checked = true;
+      saveBtn.disabled = false;
+    } catch {
+      $("msg").textContent = "تعذر تحميل الخدمة. أعد تحميل الصفحة.";
+    }
   }
 
-  document.getElementById("saveBtn").addEventListener("click", async () => {
-    const name = document.getElementById("name").value.trim();
-    if (!name) return alert("يرجى إدخال اسم الخدمة.");
-
-    const data = {
-      name,
-      category: document.getElementById("category").value,
-      area: document.getElementById("area").value,
-      status: document.getElementById("status").value,
-      address: document.getElementById("address").value.trim(),
-      hours: document.getElementById("hours").value.trim(),
-      phone: document.getElementById("phone").value.trim(),
-      eligibility: document.getElementById("eligibility").value.trim(),
-      notes: document.getElementById("notes").value.trim()
-    };
-
+  form.addEventListener("submit", async () => {
+    const data = readForm();
+    if (!data.name) { $("msg").textContent = "يرجى إدخال اسم الخدمة."; return; }
+    saveBtn.disabled = true;
+    saveBtn.textContent = "جاري الحفظ...";
     try {
-      if (editId) {
-        await updateDoc(doc(db, "services", editId), data);
-        document.getElementById("msg").textContent = "تم تحديث الخدمة بنجاح! جاري التحويل...";
-      } else {
-        await addDoc(collection(db, "services"), data);
-        document.getElementById("msg").textContent = "تمت إضافة الخدمة بنجاح! جاري التحويل...";
-      }
+      if (editId) await updateDoc(doc(db, "services", editId), data);
+      else await addDoc(collection(db, "services"), { ...data, createdAt: Date.now() });
+      $("msg").textContent = "تم الحفظ بنجاح، جاري التحويل...";
       setTimeout(() => { window.location.href = "admin-services.html"; }, 1000);
-    } catch (e) {
-      alert("حدث خطأ أثناء الحفظ: " + e.message);
+    } catch {
+      saveBtn.disabled = false;
+      saveBtn.textContent = label;
+      $("msg").textContent = "حدث خطأ أثناء الحفظ، حاول مرة أخرى.";
     }
   });
 </script>
 
+<script src="i18n.js"></script>
 </body>
 </html>

@@ -9,12 +9,12 @@
 <body>
 
 <nav class="navbar">
-  <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="" class="brand-logo"><span></span></a>
+  <a href="index.html" class="brand"><img src="images/logo.png" alt="" class="brand-logo"><span>دليل غزة</span></a>
   <div class="links">
-    <a href="index.html" >الرئيسية</a>
-    <a href="explore.html" class="active" >الخدمات</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="explore.html" class="active">الخدمات</a>
     <a href="about.html">عن المنصة</a>
-    <a href="contact.html">تواصل معنا</a>
+    <a href="index.html#contact">تواصل معنا</a>
   </div>
 </nav>
 
@@ -60,7 +60,7 @@
       <a href="index.html" class="footer-brand"><img src="images/logo.png" alt="">دليل غزة</a>
       <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
     </div>
-    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="contact.html">تواصل معنا</a></div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="index.html#contact">تواصل معنا</a></div>
     <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
     <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
   </div>
@@ -100,7 +100,7 @@
       <p>المنطقة: ${esc(s.area || "-")}</p>
       <p>العنوان: ${esc(s.address || "-")}</p>
       <p>أوقات العمل: ${esc(s.hours || "-")}</p>
-      <a href="details.html?id=${encodeURIComponent(s.id)}" class="btn btn-primary">عرض التفاصيل</a>
+      <a href="details.html?id=${encodeURIComponent(s.id)}" class="btn btn-primary" data-service="${esc(JSON.stringify(s))}">عرض التفاصيل</a>
     </div></article>`;
   }
 
@@ -177,5 +177,21 @@
   init();
 </script>
 
+<script src="i18n.js"></script>
+<!-- حفظ بيانات البطاقة قبل الانتقال لصفحة التفاصيل -->
+<script>
+  ["click", "auxclick"].forEach(type => document.addEventListener(type, e => {
+    const link = e.target.closest("a[data-service]");
+    if (!link) return;
+    try {
+      const s = JSON.parse(link.dataset.service);
+      if (new URLSearchParams(location.search).has("preview")) s.demo = true;
+      // نفس الصورة الظاهرة على البطاقة
+      const img = link.closest(".card").querySelector("img.service-pic");
+      if (img && !img.classList.contains("placeholder") && img.naturalWidth) s.cardImage = img.src;
+      localStorage.setItem("service:" + s.id, JSON.stringify(s));
+    } catch {}
+  }));
+</script>
 </body>
 </html>

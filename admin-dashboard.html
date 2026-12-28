@@ -8,61 +8,220 @@
 </head>
 <body>
 
-<nav class="navbar admin-nav">
-  <a href="admin-dashboard.html" class="brand">لوحة التحكم | دليل غزة</a>
-  <div class="links">
+<nav class="navbar">
+   <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="دليل غزة" class="brand-logo"><span></span></a>
+  <div class="links admin-links">
     <a href="admin-dashboard.html" class="active">الإحصائيات</a>
     <a href="admin-services.html">إدارة الخدمات</a>
-    <a href="admin-form.html">+ إضافة خدمة</a>
+    <a href="admin-form.html">إضافة خدمة</a>
     <a href="index.html">عرض الموقع</a>
     <button id="logoutBtn" class="btn btn-danger">خروج</button>
   </div>
 </nav>
 
-<div class="container">
-  <h1>ملخص الإحصائيات</h1>
+<main class="container">
+  <section class="dash-banner">
+    <div><h1>ملخص الإحصائيات</h1><p>نظرة سريعة على حالة الخدمات في قطاع غزة</p></div>
+    <div class="dash-actions">
+      <a href="admin-form.html" class="btn dash-add">+ إضافة خدمة جديدة</a>
+      <a href="admin-services.html" class="btn dash-manage">إدارة الخدمات</a>
+    </div>
+  </section>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="num" id="totalCount">0</div>
-      <div>إجمالي الخدمات</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" id="availCount" style="color:#166534;">0</div>
-      <div>خدمات متاحة</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" id="limitCount" style="color:#92400e;">0</div>
-      <div>خدمات محدودة</div>
-    </div>
-    <div class="stat-card">
-      <div class="num" id="stopCount" style="color:#991b1b;">0</div>
-      <div>خدمات متوقفة</div>
-    </div>
+  <p id="demoNote" class="demo-note">الأرقام والخدمات المعروضة <strong>بيانات تجريبية</strong> للمعاينة، وتُستبدل تلقائياً ببياناتك عند تحميلها.</p>
+  <p id="loadErr" class="dash-error hidden" role="alert">تعذر تحميل البيانات. تحقق من الاتصال ثم أعد تحميل الصفحة.</p>
+
+  <div class="kpi-row">
+    <article class="kpi2 all"><span class="kpi-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><div><span>إجمالي الخدمات</span><strong id="totalCount">–</strong><small id="totalCountPct">&nbsp;</small></div></article>
+    <article class="kpi2 ok"><span class="kpi-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><span>خدمات متاحة</span><strong id="availCount">–</strong><small id="availCountPct">&nbsp;</small></div></article>
+    <article class="kpi2 warn"><span class="kpi-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><div><span>خدمات محدودة</span><strong id="limitCount">–</strong><small id="limitCountPct">&nbsp;</small></div></article>
+    <article class="kpi2 off"><span class="kpi-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><span>خدمات متوقفة</span><strong id="stopCount">–</strong><small id="stopCountPct">&nbsp;</small></div></article>
   </div>
 
-  <div class="box">
-    <h2 style="margin-top:0;">توزيع الخدمات حسب المناطق</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>المنطقة / المحافظة</th>
-            <th>عدد الخدمات</th>
-          </tr>
-        </thead>
-        <tbody id="areaStats">
-          <tr><td colspan="2" class="empty-msg">جاري التحميل...</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="dash-two">
+    <section class="panel">
+      <h2>حالة التوفر</h2>
+      <div class="donut-wrap">
+        <div class="donut2"><svg id="donut" viewBox="0 0 120 120" aria-hidden="true"></svg><div><strong id="donutPct">–</strong><span>متاحة</span></div></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </section>
+    <section class="panel"><h2>الخدمات حسب المنطقة</h2>
+      <div class="chart-key"><span><i class="s-ok"></i>متاحة</span><span><i class="s-warn"></i>محدودة</span><span><i class="s-off"></i>متوقفة</span></div>
+      <ul class="stack" id="areaStats"></ul></section>
   </div>
-</div>
+
+  <section class="panel">
+    <h2>الخدمات حسب التصنيف</h2>
+    <div class="cat-tiles" id="catStats"></div>
+  </section>
+
+  <section class="panel">
+      <div class="panel-head">
+        <h2>أحدث الخدمات</h2>
+        <div class="head-tools">
+          <div class="view-toggle" role="group" aria-label="طريقة العرض">
+            <button type="button" data-view="table">جدول</button>
+            <button type="button" data-view="cards">بطاقات</button>
+          </div>
+          <a href="admin-services.html">عرض الكل</a>
+        </div>
+      </div>
+      <div id="latest"></div>
+      <p id="toast" class="toast" role="status"></p>
+    </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <a href="index.html" class="footer-brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="دليل غزة" class="brand-logo"><span></span></a>
+      <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
+    </div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="index.html#contact">تواصل معنا</a></div>
+    <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
+    <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
+  </div>
+  <div class="copy"><span>جميع الحقوق محفوظة © 2026 دليل غزة (Gaza Guide)</span><a href="admin-login.html">دخول المسؤول</a></div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+  const CATS = { "صحة":["health"], "مياه":["water"], "إيواء":["shelter"], "إغاثة":["aid"], "كهرباء":["power"], "تعليم":["school"] };
+
+  const state = { items: [], demo: true, api: null, view: "table" };
+  try { state.view = localStorage.getItem("dashView") || "table"; } catch {}
+  const BADGE = { "متاحة": "status-available", "محدودة": "status-limited", "متوقفة": "status-unavailable" };
+  const COLS = [["address","العنوان التفصيلي"], ["hours","أوقات العمل"], ["phone","رقم التواصل"], ["eligibility","شروط الاستفادة"], ["notes","ملاحظات"]];
+
+  const millis = v => !v ? 0 : v.toMillis ? v.toMillis() : Number(new Date(v)) || 0;
+  const added = s => millis(s.createdAt) ? new Date(millis(s.createdAt)).toLocaleDateString("en-GB") : "-";
+  const value = (s, k) => s[k] ? (k === "phone" ? `<bdi dir="ltr">${esc(s[k])}</bdi>` : esc(s[k])) : "-";
+  const badge = s => { const st = s.status || "متاحة"; return `<span class="badge ${BADGE[st] || "status-limited"}">${esc(st)}</span>`; };
+  const actions = s => `<div class="row-actions">
+      <a class="act edit" href="admin-form.html?id=${encodeURIComponent(s.id)}" title="تعديل" aria-label="تعديل"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+      <button type="button" class="act del" title="حذف" aria-label="حذف"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg></button></div>`;
+
+  function drawLatest() {
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === state.view));
+    // الأحدث إضافةً أولاً
+    const list = [...state.items].sort((a, b) => millis(b.createdAt) - millis(a.createdAt)).slice(0, 10);
+    if (!list.length) { $("latest").innerHTML = `<p class="empty-msg">لا توجد خدمات بعد.</p>`; return; }
+
+    $("latest").innerHTML = state.view === "cards"
+      ? `<div class="mini-grid">${list.map(s => `
+          <article class="mini-card" data-id="${esc(s.id)}">
+            <div class="mini-head"><strong>${esc(s.name)}</strong>${badge(s)}</div>
+            <dl>
+              <div><dt>التصنيف</dt><dd>${esc(s.category || "-")}</dd></div>
+              <div><dt>المنطقة</dt><dd>${esc(s.area || "-")}</dd></div>
+              ${COLS.map(([k, l]) => `<div><dt>${l}</dt><dd>${value(s, k)}</dd></div>`).join("")}
+              <div><dt>تاريخ الإضافة</dt><dd>${added(s)}</dd></div>
+            </dl>
+            ${actions(s)}
+          </article>`).join("")}</div>`
+      : `<div class="table-wrap"><table class="latest-table">
+          <thead><tr><th>اسم الخدمة</th><th>التصنيف</th><th>المنطقة</th>${COLS.map(c => `<th>${c[1]}</th>`).join("")}<th>تاريخ الإضافة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>${list.map(s => `<tr data-id="${esc(s.id)}">
+            <td><strong>${esc(s.name)}</strong></td><td>${esc(s.category || "-")}</td><td>${esc(s.area || "-")}</td>
+            ${COLS.map(([k]) => `<td>${value(s, k)}</td>`).join("")}
+            <td>${added(s)}</td><td>${badge(s)}</td><td>${actions(s)}</td></tr>`).join("")}</tbody>
+        </table></div>`;
+  }
+
+  function notify(text) {
+    $("toast").textContent = text;
+    clearTimeout(state.timer);
+    state.timer = setTimeout(() => $("toast").textContent = "", 3500);
+  }
+
+  document.addEventListener("click", async e => {
+    const toggle = e.target.closest("[data-view]");
+    if (toggle) {
+      state.view = toggle.dataset.view;
+      try { localStorage.setItem("dashView", state.view); } catch {}
+      return drawLatest();
+    }
+    if (e.target.closest(".act.edit") && state.demo) {
+      e.preventDefault();
+      return notify("هذه خدمة تجريبية ولا يمكن تعديلها.");
+    }
+    const del = e.target.closest(".act.del");
+    if (!del) return;
+    const s = state.items.find(x => x.id === del.closest("[data-id]").dataset.id);
+    if (!confirm(`هل أنت متأكد من حذف "${s.name}"؟`)) return;
+    try {
+      if (!state.demo) await state.api.remove(s.id);
+      showData(state.items.filter(x => x !== s));
+      notify(state.demo ? "حذف تجريبي، لم يتغير شيء في قاعدة البيانات." : "تم حذف الخدمة.");
+    } catch { notify("تعذر الحذف، حاول مرة أخرى."); }
+  });
+
+  function showData(items) {
+    const count = { "متاحة": 0, "محدودة": 0, "متوقفة": 0 }, areas = {}, cats = {};
+    items.forEach(s => {
+      const st = s.status || "متاحة", area = s.area || "غير محدد", cat = s.category || "عام";
+      if (st in count) count[st]++;
+      areas[area] = (areas[area] || 0) + 1;
+      cats[cat] = (cats[cat] || 0) + 1;
+    });
+    const total = items.length;
+    const pct = n => total ? Math.round(n / total * 100) : 0;
+    $("totalCount").textContent = total;
+    [["availCount", "متاحة"], ["limitCount", "محدودة"], ["stopCount", "متوقفة"]].forEach(([id, st]) => {
+      $(id).textContent = count[st];
+      $(id + "Pct").textContent = `${pct(count[st])}% من الإجمالي`;
+    });
+
+    const ST = [["متاحة","s-ok"], ["محدودة","s-warn"], ["متوقفة","s-off"]];
+
+    // الرسم الدائري: قوس لكل حالة مع فراغ صغير بينها
+    const R = 48, C = 2 * Math.PI * R, parts = ST.filter(([st]) => count[st]);
+    let start = 0;
+    $("donut").innerHTML = `<circle class="track" cx="60" cy="60" r="${R}"/>` + parts.map(([st, c]) => {
+      const len = count[st] / total * C, gap = parts.length > 1 ? 2 : 0;
+      const arc = `<circle class="arc ${c}" cx="60" cy="60" r="${R}" stroke-dasharray="${Math.max(len - gap, 1)} ${C}" stroke-dashoffset="${-start}"><title>${st}: ${count[st]}</title></circle>`;
+      start += len;
+      return arc;
+    }).join("");
+    $("donutPct").textContent = `${pct(count["متاحة"])}%`;
+    $("legend").innerHTML = ST.map(([st, c]) =>
+      `<li><i class="${c}"></i><span>${st}</span><strong>${count[st]}</strong><small>${pct(count[st])}%</small></li>`).join("");
+
+    // أعمدة المناطق: طولها بعدد الخدمات ومقسّمة حسب الحالة
+    const rows = Object.entries(areas).sort((x, y) => y[1] - x[1]);
+    const max = rows.length ? rows[0][1] : 1;
+    $("areaStats").innerHTML = rows.map(([name, n]) => {
+      const inArea = items.filter(s => (s.area || "غير محدد") === name);
+      const segs = ST.map(([st, c]) => {
+        const k = inArea.filter(s => (s.status || "متاحة") === st).length;
+        return k ? `<b class="${c}" style="flex:${k}" title="${st}: ${k}">${k}</b>` : "";
+      }).join("");
+      return `<li><span>${esc(name)}</span><div class="track-bar"><div style="width:${n / max * 100}%">${segs}</div></div><strong>${n}</strong></li>`;
+    }).join("");
+
+    $("catStats").innerHTML = Object.entries(CATS).map(([name, [icon]]) =>
+      `<a href="admin-services.html" class="cat-tile"><img src="images/icons/${icon}.svg" alt="" onerror="this.onerror=null;this.src='images/${icon}.svg'"><strong>${cats[name] || 0}</strong><span>${name}</span></a>`).join("");
+
+    state.items = items;
+    drawLatest();
+  }
+
+  // بيانات تجريبية للمعاينة فقط (لا تُحفظ في قاعدة البيانات)
+  showData([
+    ["مياه","الوسطى","متاحة"], ["صحة","مدينة غزة","متاحة"], ["إيواء","خان يونس","محدودة"], ["إغاثة","شمال غزة","متاحة"],
+    ["مياه","خان يونس","متوقفة"], ["كهرباء","رفح","محدودة"], ["تعليم","الوسطى","متاحة"], ["صحة","خان يونس","متاحة"],
+    ["مياه","مدينة غزة","متاحة"], ["إغاثة","الوسطى","محدودة"], ["إيواء","شمال غزة","متاحة"], ["مياه","الوسطى","متاحة"]
+  ].map(([category, area, status], i) => ({ id: `demo${i}`, name: `خدمة تجريبية ${i + 1}`, category, area, status, hours: "8 ص - 2 م",
+    address: "عنوان تجريبي", phone: "000-000-0000", eligibility: "متاح للجميع", notes: "مثال", createdAt: Date.UTC(2026, 11, 20 - i) })));
+</script>
 
 <script type="module">
   import { auth, db } from "./firebase-config.js";
   import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   onAuthStateChanged(auth, user => {
     if (!user) window.location.href = "admin-login.html";
@@ -71,37 +230,23 @@
 
   document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
+  state.api = { remove: id => deleteDoc(doc(db, "services", id)) };
+
   async function loadStats() {
-    const snap = await getDocs(collection(db, "services"));
-    let total = 0, avail = 0, limit = 0, stop = 0;
-    const areas = {};
-
-    snap.forEach(d => {
-      const s = d.data();
-      total++;
-      const st = s.status || "متاحة";
-      if (st === "متاحة") avail++;
-      else if (st === "محدودة") limit++;
-      else if (st === "متوقفة") stop++;
-
-      const area = s.area || "غير محدد";
-      areas[area] = (areas[area] || 0) + 1;
-    });
-
-    document.getElementById("totalCount").textContent = total;
-    document.getElementById("availCount").textContent = avail;
-    document.getElementById("limitCount").textContent = limit;
-    document.getElementById("stopCount").textContent = stop;
-
-    const tbody = document.getElementById("areaStats");
-    const keys = Object.keys(areas);
-    if (keys.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="2" class="empty-msg">لا توجد بيانات بعد.</td></tr>`;
-      return;
+    try {
+      const snap = await getDocs(collection(db, "services"));
+      const items = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+      if (items.length) {
+        state.demo = false;
+        showData(items);
+        $("demoNote").classList.add("hidden");
+      }
+    } catch (e) {
+      $("loadErr").classList.remove("hidden");
     }
-    tbody.innerHTML = keys.map(k => `<tr><td>${k}</td><td><strong>${areas[k]}</strong></td></tr>`).join("");
   }
 </script>
 
+<script src="i18n.js"></script>
 </body>
 </html>

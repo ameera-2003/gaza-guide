@@ -8,122 +8,191 @@
 </head>
 <body>
 
-<nav class="navbar admin-nav">
-  <a href="admin-dashboard.html" class="brand">لوحة التحكم | دليل غزة</a>
-  <div class="links">
+<nav class="navbar">
+  <a href="admin-dashboard.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="" class="brand-logo"><span></span></a>
+  <div class="links admin-links">
     <a href="admin-dashboard.html">الإحصائيات</a>
     <a href="admin-services.html" class="active">إدارة الخدمات</a>
-    <a href="admin-form.html">+ إضافة خدمة</a>
+    <a href="admin-form.html">إضافة خدمة</a>
     <a href="index.html">عرض الموقع</a>
+      <button type="button" id="langBtn" class="lang-btn">English</button>
     <button id="logoutBtn" class="btn btn-danger">خروج</button>
+  
   </div>
 </nav>
 
-<div class="container">
-  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:15px;">
-    <h1 style="margin:0;">إدارة جميع الخدمات</h1>
+<main class="container">
+  <div class="dash-head">
+    <div><h1>إدارة الخدمات</h1><p>ابحث عن الخدمة، حدّث حالتها، أو عدّل بياناتها</p></div>
     <a href="admin-form.html" class="btn btn-primary">+ إضافة خدمة جديدة</a>
   </div>
 
+  <p id="demoNote" class="demo-note">الخدمات المعروضة <strong>بيانات تجريبية</strong>، وأي تغيير عليها لا يُحفظ.</p>
+  <p id="msg" class="toast" role="status"></p>
+
+  <div class="tabs" id="tabs" role="group" aria-label="تصفية حسب الحالة"></div>
+
   <div class="controls">
-    <input type="text" id="searchInput" placeholder="ابحث باسم الخدمة أو المنطقة...">
+    <input type="search" id="searchInput" placeholder="ابحث باسم الخدمة..." aria-label="بحث">
+    <select id="categoryFilter" aria-label="التصنيف"><option value="">كل التصنيفات</option><option>صحة</option><option>مياه</option><option>إيواء</option><option>إغاثة</option><option>كهرباء</option><option>تعليم</option></select>
+    <select id="areaFilter" aria-label="المنطقة"><option value="">كل المناطق</option><option>شمال غزة</option><option>مدينة غزة</option><option>الوسطى</option><option>خان يونس</option><option>رفح</option></select>
   </div>
 
-  <div class="box" style="padding:0; overflow:hidden;">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>اسم الخدمة</th>
-            <th>التصنيف</th>
-            <th>المنطقة</th>
-            <th>حالة التوفر</th>
-            <th>إجراءات</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <tr><td colspan="5" class="empty-msg">جاري التحميل...</td></tr>
-        </tbody>
-      </table>
+  <div id="cardsList" class="grid"></div>
+  <nav id="pager" class="pager" aria-label="صفحات النتائج"></nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <a href="index.html" class="footer-brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt=""> </a>
+      <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
     </div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="#contact">تواصل معنا</a></div>
+    <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
+    <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
   </div>
-</div>
+  <div class="copy"><span>جميع الحقوق محفوظة © 2026 دليل غزة (Gaza Guide)</span><a href="admin-login.html">دخول المسؤول</a></div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const CATS = { "صحة":["health","cat-health"], "مياه":["water","cat-water"], "كهرباء":["power","cat-power"],
+                 "إغاثة":["aid","cat-relief"], "تعليم":["school","cat-edu"], "إيواء":["shelter","cat-shelter"] };
+  const STATUS = ["متاحة","محدودة","متوقفة"];
+  const PER_PAGE = 12;
+  const state = { status: "", page: 1, demo: true, api: null };
+
+  // بيانات تجريبية للمعاينة فقط
+  state.items = [
+    ["مياه","الوسطى","متاحة"], ["صحة","مدينة غزة","متاحة"], ["إيواء","خان يونس","محدودة"], ["إغاثة","شمال غزة","متاحة"],
+    ["مياه","خان يونس","متوقفة"], ["كهرباء","رفح","محدودة"], ["تعليم","الوسطى","متاحة"], ["صحة","خان يونس","متاحة"],
+    ["مياه","مدينة غزة","متاحة"], ["إغاثة","الوسطى","محدودة"], ["إيواء","شمال غزة","متاحة"], ["مياه","الوسطى","متاحة"],
+    ["تعليم","رفح","متوقفة"], ["صحة","الوسطى","متاحة"]
+  ].map(([category, area, status], i) => ({ id: `demo${i}`, name: `خدمة تجريبية ${i + 1}`, category, area, status, hours: "8 ص - 2 م" }));
+
+  const statusOf = s => s.status || "متاحة";
+
+  function notify(text) {
+    $("msg").textContent = text;
+    clearTimeout(state.timer);
+    state.timer = setTimeout(() => $("msg").textContent = "", 3500);
+  }
+
+  function card(s) {
+    const [icon, cls] = CATS[s.category] || ["aid", ""];
+    const current = statusOf(s);
+    return `<article class="card service admin-card" data-id="${esc(s.id)}" data-status="${esc(current)}">
+      <img class="service-pic" src="${esc(s.image || `images/services/${icon}.jpg`)}" alt="" onerror="this.onerror=null;this.className='service-pic placeholder';this.src='images/icons/${icon}.svg'">
+      <div class="service-body">
+        <div class="badges"><span class="badge ${cls}">${esc(s.category || "عام")}</span></div>
+        <h3>${esc(s.name)}</h3>
+        <p>المنطقة: ${esc(s.area || "-")}</p>
+        <p>أوقات العمل: ${esc(s.hours || "-")}</p>
+        <label class="status-row">حالة التوفر
+          <select class="status-select">${STATUS.map(v => `<option ${v === current ? "selected" : ""}>${v}</option>`).join("")}</select>
+        </label>
+        <div class="card-actions">
+          <a href="admin-form.html?id=${encodeURIComponent(s.id)}" class="btn btn-primary edit-btn">تعديل</a>
+          <button type="button" class="btn btn-ghost del-btn">حذف</button>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    $("tabs").innerHTML = ["", ...STATUS].map(v => {
+      const n = v ? state.items.filter(s => statusOf(s) === v).length : state.items.length;
+      return `<button type="button" data-v="${v}" aria-pressed="${v === state.status}">${v || "الكل"} <span>${n}</span></button>`;
+    }).join("");
+
+    const q = $("searchInput").value.trim().toLowerCase();
+    const cat = $("categoryFilter").value, area = $("areaFilter").value;
+    const list = state.items.filter(s =>
+      (s.name || "").toLowerCase().includes(q) &&
+      (!cat || s.category === cat) && (!area || s.area === area) &&
+      (!state.status || statusOf(s) === state.status));
+
+    const pages = Math.ceil(list.length / PER_PAGE);
+    state.page = Math.max(1, Math.min(state.page, pages));
+    $("cardsList").innerHTML = list.length
+      ? list.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE).map(card).join("")
+      : `<div class="empty-msg">لا توجد خدمات مطابقة.</div>`;
+    $("pager").innerHTML = pages < 2 ? "" : Array.from({ length: pages }, (_, i) =>
+      `<button type="button" data-p="${i + 1}" ${i + 1 === state.page ? 'aria-current="page"' : ""}>${i + 1}</button>`).join("");
+  }
+
+  const find = el => state.items.find(s => s.id === el.closest("[data-id]").dataset.id);
+  const reset = () => { state.page = 1; render(); };
+
+  $("searchInput").addEventListener("input", reset);
+  $("categoryFilter").addEventListener("change", reset);
+  $("areaFilter").addEventListener("change", reset);
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) { state.status = b.dataset.v; reset(); }
+  });
+  $("pager").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) { state.page = +b.dataset.p; render(); $("tabs").scrollIntoView(); }
+  });
+
+  $("cardsList").addEventListener("change", async e => {
+    const s = find(e.target), value = e.target.value;
+    try {
+      if (!state.demo) await state.api.update(s.id, value);
+      s.status = value;
+      notify(state.demo ? "تغيير تجريبي، لم يُحفظ." : "تم تحديث الحالة.");
+    } catch { notify("تعذر حفظ الحالة، حاول مرة أخرى."); }
+    render();
+  });
+
+  $("cardsList").addEventListener("click", async e => {
+    if (e.target.closest(".edit-btn") && state.demo) {
+      e.preventDefault();
+      return notify("هذه خدمة تجريبية ولا يمكن تعديلها.");
+    }
+    const btn = e.target.closest(".del-btn");
+    if (!btn) return;
+    const s = find(btn);
+    if (!confirm(`هل أنت متأكد من حذف "${s.name}"؟`)) return;
+    try {
+      if (!state.demo) await state.api.remove(s.id);
+      state.items = state.items.filter(x => x !== s);
+      notify(state.demo ? "حذف تجريبي، لم يتغير شيء في قاعدة البيانات." : "تم حذف الخدمة.");
+      render();
+    } catch { notify("تعذر الحذف، حاول مرة أخرى."); }
+  });
+
+  render();
+</script>
 
 <script type="module">
   import { auth, db } from "./firebase-config.js";
   import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { collection, getDocs, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  let allServices = [];
-  const searchInput = document.getElementById("searchInput");
-
-  onAuthStateChanged(auth, user => {
-    if (!user) window.location.href = "admin-login.html";
-    else loadServices();
-  });
+  state.api = {
+    update: (id, status) => updateDoc(doc(db, "services", id), { status }),
+    remove: id => deleteDoc(doc(db, "services", id))
+  };
 
   document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-  searchInput.addEventListener("input", renderTable);
 
-  async function loadServices() {
-    const snap = await getDocs(collection(db, "services"));
-    allServices = [];
-    snap.forEach(d => allServices.push({ id: d.id, ...d.data() }));
-    renderTable();
-  }
-
-  function renderTable() {
-    const q = searchInput.value.trim().toLowerCase();
-    const filtered = allServices.filter(s =>
-      (s.name || "").toLowerCase().includes(q) ||
-      (s.area || "").toLowerCase().includes(q) ||
-      (s.category || "").toLowerCase().includes(q)
-    );
-
-    const tbody = document.getElementById("tableBody");
-    if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" class="empty-msg">لا توجد خدمات مطابقة.</td></tr>`;
-      return;
+  onAuthStateChanged(auth, async user => {
+    if (!user) { window.location.href = "admin-login.html"; return; }
+    try {
+      const snap = await getDocs(collection(db, "services"));
+      if (snap.empty) return;
+      state.items = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+      state.demo = false;
+      $("demoNote").classList.add("hidden");
+      render();
+    } catch {
+      notify("تعذر تحميل خدماتك. تحقق من الاتصال ثم أعد تحميل الصفحة.");
     }
-
-    tbody.innerHTML = "";
-    filtered.forEach(s => {
-      const tr = document.createElement("tr");
-      const currentStatus = s.status || "متاحة";
-
-      tr.innerHTML = `
-        <td><strong>${s.name || ""}</strong></td>
-        <td>${s.category || "-"}</td>
-        <td>${s.area || "-"}</td>
-        <td>
-          <select class="status-select" style="padding:6px; font-size:13px; width:auto;">
-            <option value="متاحة" ${currentStatus === "متاحة" ? "selected" : ""}>متاحة</option>
-            <option value="محدودة" ${currentStatus === "محدودة" ? "selected" : ""}>محدودة</option>
-            <option value="متوقفة" ${currentStatus === "متوقفة" ? "selected" : ""}>متوقفة</option>
-          </select>
-        </td>
-        <td style="display:flex; gap:6px; flex-wrap:wrap;">
-          <a href="admin-form.html?id=${s.id}" class="btn btn-edit">تعديل</a>
-          <button class="btn btn-danger del-btn">حذف</button>
-        </td>
-      `;
-
-      // تحديث الحالة فوراً
-      tr.querySelector(".status-select").addEventListener("change", async (e) => {
-        await updateDoc(doc(db, "services", s.id), { status: e.target.value });
-        s.status = e.target.value;
-      });
-
-      // حذف الخدمة
-      tr.querySelector(".del-btn").addEventListener("click", async () => {
-        if (!confirm(`هل أنت متأكد من حذف "${s.name}"؟`)) return;
-        await deleteDoc(doc(db, "services", s.id));
-        loadServices();
-      });
-
-      tbody.appendChild(tr);
-    });
-  }
+  });
 </script>
 
 </body>

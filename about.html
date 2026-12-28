@@ -9,45 +9,51 @@
 <body>
 
 <nav class="navbar">
-  <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="" class="brand-logo"><span></span></a>
+  <a href="index.html" class="brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="دليل غزة" class="brand-logo"></a>
   <div class="links">
-    <a href="index.html" >الرئيسية</a>
+    <a href="index.html">الرئيسية</a>
     <a href="explore.html">الخدمات</a>
-    <a href="about.html" class="active" >عن المنصة</a>
-    <a href="#contact" >تواصل معنا</a>
+    <a href="about.html" class="active">عن المنصة</a>
+    <a href="index.html#contact">تواصل معنا</a>
+      <button type="button" id="langBtn" class="lang-btn">English</button>
   </div>
 </nav>
 
-<div class="container">
-  <div class="box">
-    <h1>عن منصة دليل غزة (Gaza Guide)</h1>
-    <p>منصة سحابية خفيفة وسريعة صُممت لتسهيل وصول المواطنين في قطاع غزة إلى معلومات موثوقة ومحدّثة حول نقاط الخدمات الأساسية مثل المستشفيات، نقاط المياه، مراكز الإغاثة، نقاط الكهرباء والشحن، والتعليم.</p>
+<header class="about-hero">
+  <h1>عن منصة دليل غزة</h1>
+  <p>منصة سحابية خفيفة وسريعة صُممت لتسهيل وصول المواطنين في قطاع غزة إلى معلومات موثوقة ومحدّثة حول نقاط الخدمات الأساسية مثل المستشفيات، نقاط المياه، مراكز الإغاثة، نقاط الكهرباء والشحن، والتعليم.</p>
+  <a href="explore.html" class="about-cta">استكشف الخدمات</a>
+</header>
 
-    <h3>أهداف المشروع</h3>
-    <ul>
-      <li>توفير دليل مركزي يجمع نقاط الخدمة في مختلف محافظات قطاع غزة.</li>
-      <li>العمل بكفاءة على اتصالات الإنترنت الضعيفة والأجهزة المحمولة.</li>
-      <li>تمكين الجهات المسؤولة من تحديث حالة توفر الخدمات فورياً (متاحة / محدودة / متوقفة).</li>
-    </ul>
-
-    <h3>الفئات المستفيدة</h3>
-    <ul>
-      <li>المواطنون والنازحون الباحثون عن خدمات يومية قريبة.</li>
-      <li>المتطوعون والمبادرات الشبابية التي تحتاج لتنسيق وتوجيه المساعدة.</li>
-    </ul>
-
-    <h3>طبيعة البيانات المعروضة</h3>
-    <p>هذا المشروع هو نموذج أولي (Prototype) لمساق الحوسبة السحابية، ويتم تخزين بياناته على قاعدة بيانات سحابية (Firebase Firestore) مع احترام كامل لخصوصية المستخدمين وعدم جمع أي بيانات شخصية حساسة.</p>
+<main class="container">
+  <h2 class="about-title">أهداف المشروع</h2>
+  <div class="about-grid">
+    <article class="about-card"><span class="about-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span><h3>دليل مركزي</h3><p>توفير دليل مركزي يجمع نقاط الخدمة في مختلف محافظات قطاع غزة.</p></article>
+    <article class="about-card"><span class="about-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>يعمل مع الإنترنت الضعيف</h3><p>العمل بكفاءة على اتصالات الإنترنت الضعيفة والأجهزة المحمولة.</p></article>
+    <article class="about-card"><span class="about-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></svg></span><h3>تحديث فوري للحالة</h3><p>تمكين الجهات المسؤولة من تحديث حالة توفر الخدمات فورياً.</p>
+      <div class="badges"><span class="badge status-available">متاحة</span><span class="badge status-limited">محدودة</span><span class="badge status-unavailable">متوقفة</span></div></article>
   </div>
-</div>
+
+  <h2 class="about-title">الفئات المستفيدة</h2>
+  <div class="about-grid two">
+    <article class="about-card row"><img src="images/icons/shelter.svg" alt=""><div><h3>المواطنون والنازحون</h3><p>الباحثون عن خدمات يومية قريبة.</p></div></article>
+    <article class="about-card row"><img src="images/icons/aid.svg" alt=""><div><h3>المتطوعون والمبادرات الشبابية</h3><p>التي تحتاج لتنسيق وتوجيه المساعدة.</p></div></article>
+  </div>
+
+  <section class="about-note">
+    <h2>طبيعة البيانات المعروضة</h2>
+    <p>هذا المشروع هو نموذج أولي (Prototype) لمساق الحوسبة السحابية، ويتم تخزين بياناته على قاعدة بيانات سحابية (Firebase Firestore) مع احترام كامل لخصوصية المستخدمين وعدم جمع أي بيانات شخصية حساسة.</p>
+    <a href="index.html#contact" class="btn btn-primary">أبلغ عن معلومة أو أضف خدمة</a>
+  </section>
+</main>
 
 <footer class="site-footer">
   <div class="footer-cols">
     <div>
-      <a href="index.html" class="footer-brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt=""> </a>
+      <a href="index.html" class="footer-brand"><img src="images/شعار دليل غزة بخلفية شفافة.png" alt="دليل غزة"></a>
       <p>منصة تساعد المواطنين على الوصول إلى معلومات الخدمات الأساسية في مناطق قطاع غزة.</p>
     </div>
-    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="contact.html">تواصل معنا</a></div>
+    <div><h3>روابط سريعة</h3><a href="index.html">الرئيسية</a><a href="explore.html">الخدمات</a><a href="about.html">عن المنصة</a><a href="index.html#contact">تواصل معنا</a></div>
     <div><h3>أنواع الخدمات</h3><a href="explore.html?cat=مياه">نقاط المياه</a><a href="explore.html?cat=صحة">المراكز الصحية</a><a href="explore.html?cat=إغاثة">توزيع المساعدات</a><a href="explore.html?cat=إيواء">مراكز الإيواء</a></div>
     <div><h3>الدعم</h3><p>وجدت معلومة غير صحيحة؟ راسلنا:</p><a class="footer-mail" href="mailto:support@gazaguide.com" dir="ltr">support@gazaguide.com</a></div>
   </div>
