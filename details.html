@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a4d42">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>تفاصيل الخدمة | دليل غزة</title>
@@ -642,6 +644,11 @@ h2.section-title{font-size:clamp(17px,1.6vw,20px);font-weight:600}
   const ask = window.confirm.bind(window);
   window.confirm = msg => ask(msg.replace(/^هل أنت متأكد من حذف "(.*)"؟$/, (_, n) => `Delete "${tr(n)}"?`));
 })();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
 </script>
 </body>
 </html>

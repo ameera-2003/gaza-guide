@@ -1,0 +1,20 @@
+{
+  "name": "دليل غزة | Gaza Guide",
+  "short_name": "دليل غزة",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8faf9",
+  "theme_color": "#0a4d42",
+  "icons": [
+    {
+      "src": "images/شعار دليل غزة بخلفية شفافة.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/شعار دليل غزة بخلفية شفافة.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

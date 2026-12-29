@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a4d42">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>عن المنصة | دليل غزة</title>
@@ -55,6 +57,10 @@
   </div>
   <div class="copy"><span>جميع الحقوق محفوظة © 2026 دليل غزة (Gaza Guide)</span><a href="admin-login.html">دخول المسؤول</a></div>
 </footer>
-
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
 </body>
 </html>
